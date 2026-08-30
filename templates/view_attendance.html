@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>View Attendance</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+</head>
+
+
+<body class="bg-light">
+
+
+<div class="container mt-5">
+
+
+    <!-- Heading -->
+
+    <div class="text-center mb-4">
+
+        <h2 class="fw-bold">
+            📋 Attendance Report
+        </h2>
+
+        <p class="text-muted">
+            Student Attendance Records
+        </p>
+
+    </div>
+
+
+
+    <!-- Attendance Table -->
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover text-center align-middle">
+
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Student ID</th>
+
+                            <th>Student Name</th>
+
+                            <th>Date</th>
+
+                            <th>Status</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                    {% if attendance %}
+
+
+                        {% for row in attendance %}
+
+                        <tr>
+
+
+                            <!-- ID -->
+
+                            <td>
+                                {{ row[0] }}
+                            </td>
+
+
+                            <!-- Student ID -->
+
+                            <td>
+                                {{ row[1] }}
+                            </td>
+
+
+                            <!-- Student Name -->
+
+                            <td class="fw-semibold">
+                                {{ row[2] }}
+                            </td>
+
+
+                            <!-- Date -->
+
+                            <td>
+                                {{ row[3] }}
+                            </td>
+
+
+                            <!-- Status -->
+
+                            <td>
+
+                                {% if row[4] == "Present" %}
+
+                                    <span class="badge bg-success">
+                                        Present
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-danger">
+                                        Absent
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Delete -->
+
+                            <td>
+
+                                <a
+                                    href="/delete_attendance/{{ row[0] }}"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Are you sure you want to delete this attendance record?')">
+
+                                    🗑 Delete
+
+                                </a>
+
+                            </td>
+
+
+                        </tr>
+
+                        {% endfor %}
+
+
+                    {% else %}
+
+                        <tr>
+
+                            <td
+                                colspan="6"
+                                class="text-muted py-4">
+
+                                📭 No attendance records found.
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Buttons -->
+
+    <div class="mt-4">
+
+        <a
+            href="/attendance"
+            class="btn btn-primary">
+
+            ➕ Mark Attendance
+
+        </a>
+
+
+        <a
+            href="/"
+            class="btn btn-secondary">
+
+            ⬅ Back to Dashboard
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

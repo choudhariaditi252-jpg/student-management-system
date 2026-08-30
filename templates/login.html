@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Student Management System</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container-fluid">
+
+<div class="row vh-100">
+
+<!-- ================= LEFT ================= -->
+
+<div class="col-lg-6 d-flex justify-content-center align-items-center position-relative">
+
+    <!-- Books -->
+    <img
+        src="{{ url_for('static', filename='images/books.png') }}"
+        class="books-image"
+        alt="Books">
+
+    <!-- Boy -->
+    <img
+        src="{{ url_for('static', filename='images/student_boy.png') }}"
+        class="boy-image"
+        alt="Student">
+
+</div>
+<h1 class="title">
+🎓 Student Management
+</h1>
+
+<p class="subtitle">
+Welcome Back Admin
+</p>
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label class="form-label">
+Username
+</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fa-solid fa-user"></i>
+</span>
+
+<input
+type="text"
+name="username"
+class="form-control"
+placeholder="Enter Username"
+required>
+
+</div>
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label">
+Password
+</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fa-solid fa-lock"></i>
+</span>
+
+<input
+type="password"
+id="password"
+name="password"
+class="form-control"
+placeholder="Enter Password"
+required>
+
+<button
+type="button"
+class="btn btn-outline-secondary"
+onclick="togglePassword()">
+
+<i class="fa-solid fa-eye"></i>
+
+</button>
+
+</div>
+
+</div>
+
+<button
+type="submit"
+class="btn btn-primary w-100 login-btn">
+
+🔐 Login
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- ================= RIGHT ================= -->
+
+<div class="col-lg-6 d-flex justify-content-center align-items-center">
+
+<div class="login-right">
+
+<img
+src="{{ url_for('static', filename='images/student_boy.png') }}"
+class="boy-img">
+
+<img
+src="{{ url_for('static', filename='images/books.png') }}"
+class="books-img">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+let pass=document.getElementById("password");
+
+if(pass.type==="password"){
+
+pass.type="text";
+
+}
+else{
+
+pass.type="password";
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

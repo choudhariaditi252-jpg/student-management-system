@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Report Card</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<div class="card shadow p-4">
+
+<h2 class="text-center mb-4">
+📄 Student Report Card
+</h2>
+<div class="text-center mb-4">
+
+{% if student[5] %}
+
+<img src="{{ url_for('static', filename='uploads/' + student[5]) }}"
+     width="150"
+     height="150"
+     class="rounded-circle border border-dark">
+
+{% else %}
+
+<p>No Photo Available</p>
+
+{% endif %}
+
+</div>
+
+<h4>Student Details</h4>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Name</th>
+<td>{{ student[1] }}</td>
+</tr>
+
+<tr>
+<th>Email</th>
+<td>{{ student[2] }}</td>
+</tr>
+
+<tr>
+<th>Phone</th>
+<td>{{ student[3] }}</td>
+</tr>
+
+<tr>
+<th>Course</th>
+<td>{{ student[4] }}</td>
+</tr>
+
+</table>
+
+<h4>Marks</h4>
+
+{% if marks %}
+
+<table class="table table-bordered">
+
+<tr>
+<th>Subject 1</th>
+<td>{{ marks[0] }}</td>
+</tr>
+
+<tr>
+<th>Subject 2</th>
+<td>{{ marks[1] }}</td>
+</tr>
+
+<tr>
+<th>Subject 3</th>
+<td>{{ marks[2] }}</td>
+</tr>
+
+<tr>
+<th>Total</th>
+<td>{{ marks[3] }}</td>
+</tr>
+
+<tr>
+<th>Percentage</th>
+<td>{{ marks[4] }}%</td>
+</tr>
+
+<tr>
+<th>Grade</th>
+<td>{{ marks[5] }}</td>
+</tr>
+
+</table>
+
+{% else %}
+
+<div class="alert alert-warning">
+No Marks Available
+</div>
+
+{% endif %}
+
+<h4>Fees</h4>
+
+{% if fees %}
+
+<table class="table table-bordered">
+
+<tr>
+<th>Total Fees</th>
+<td>₹{{ fees[0] }}</td>
+</tr>
+
+<tr>
+<th>Paid Fees</th>
+<td>₹{{ fees[1] }}</td>
+</tr>
+
+<tr>
+<th>Balance Fees</th>
+<td>₹{{ fees[2] }}</td>
+</tr>
+
+</table>
+
+{% else %}
+
+<div class="alert alert-warning">
+No Fee Record Available
+</div>
+
+{% endif %}
+
+<button onclick="window.print()" class="btn btn-success">
+    🖨️ Print Report Card
+</button>
+
+<a href="/download_report/{{ student[0] }}"
+   class="btn btn-danger">
+    📄 Download PDF
+</a>
+
+
+<a href="/view_students" class="btn btn-primary">
+⬅ Back
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

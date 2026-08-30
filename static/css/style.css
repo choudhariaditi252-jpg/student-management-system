@@ -1,0 +1,513 @@
+body{
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+h1{
+    color: black;
+    font-weight: bold;
+}
+
+.card{
+    
+    border-radius: 15px;
+}
+
+.card:hover{
+    transform: scale(1.03);
+    transition: 0.3s;
+}
+
+.btn{
+    padding: 10px 20px;
+    font-weight: bold;
+}
+
+table{
+    background-color: white;
+}
+
+.container{
+    margin-top: 30px;
+}
+.sidebar{
+    position: fixed;
+    height: 100vh;
+    width: 220px;
+    overflow-y: auto;
+}
+.main-content{
+    margin-left: 220px;
+}
+.btn{
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+
+/* ================= DARK MODE ================= */
+
+body.dark-mode{
+    background:#121212 !important;
+    color:white !important;
+}
+
+body.dark-mode .navbar{
+    background:#000 !important;
+}
+
+body.dark-mode .bg-dark{
+    background:#000 !important;
+}
+
+body.dark-mode .card{
+    background:#1f1f1f !important;
+    color:white !important;
+    border:1px solid #555;
+}
+
+body.dark-mode .alert{
+    background:#222 !important;
+    color:white !important;
+}
+
+body.dark-mode .table{
+    color:white !important;
+}
+
+body.dark-mode .table-dark{
+    background:#111 !important;
+}
+
+body.dark-mode .btn-dark{
+    background:#333 !important;
+}
+
+body.dark-mode footer{
+    color:white !important;
+}
+
+/* ===========================
+   PREMIUM DASHBOARD
+=========================== */
+
+body{
+    background: linear-gradient(135deg,#eef2ff,#ffffff);
+}
+
+/* Cards */
+
+.card{
+    border:none;
+    border-radius:20px;
+    transition:0.4s;
+}
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0px 20px 35px rgba(0,0,0,.18);
+
+}
+
+/* Buttons */
+
+.btn{
+
+    transition:.3s;
+
+    border-radius:10px;
+
+}
+
+.btn:hover{
+
+    transform:scale(1.06);
+
+}
+
+/* Navbar */
+
+.navbar{
+
+    background:linear-gradient(90deg,#0d6efd,#6610f2)!important;
+
+}
+
+/* Sidebar */
+
+.col-md-2{
+
+    background:linear-gradient(180deg,#1e293b,#0f172a)!important;
+
+}
+
+/* Dashboard Welcome */
+
+.alert{
+
+    border-radius:20px;
+
+    animation:fadeDown 1s;
+
+}
+
+/* Animation */
+
+@keyframes fadeDown{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.card{
+
+    animation:fadeCard .8s;
+
+}
+
+@keyframes fadeCard{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.9);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* Images */
+
+img{
+
+    transition:.5s;
+
+}
+
+img:hover{
+
+    transform:scale(1.05);
+
+}
+/* Glass Effect */
+
+.card{
+
+backdrop-filter:blur(12px);
+
+background:rgba(255,255,255,.82);
+
+border-radius:20px;
+
+border:1px solid rgba(255,255,255,.3);
+
+}
+
+@keyframes floating{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-8px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+.card:hover{
+
+animation:floating 1s infinite;
+
+}
+.col-md-2 a{
+
+transition:.35s;
+
+}
+
+.col-md-2 a:hover{
+
+padding-left:18px;
+
+background:#0d6efd!important;
+
+}
+.alert{
+
+animation:slide 1s;
+
+}
+
+@keyframes slide{
+
+from{
+
+opacity:0;
+
+transform:translateX(-80px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateX(0);
+
+}
+
+}
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#0d6efd;
+
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#ddd;
+
+}
+.rounded-circle{
+
+transition:.5s;
+
+}
+
+.rounded-circle:hover{
+
+transform:rotate(360deg) scale(1.08);
+
+}
+.badge{
+
+    animation:bell 1s infinite;
+
+}
+
+@keyframes bell{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.25);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+.position-relative{
+    transition:0.3s;
+}
+
+.position-relative:hover{
+    animation:ring 0.6s;
+}
+
+@keyframes ring{
+
+0%{
+transform:rotate(0deg);
+}
+
+20%{
+transform:rotate(15deg);
+}
+
+40%{
+transform:rotate(-15deg);
+}
+
+60%{
+transform:rotate(10deg);
+}
+
+80%{
+transform:rotate(-10deg);
+}
+
+100%{
+transform:rotate(0deg);
+}
+
+}
+.navbar{
+
+box-shadow:0px 8px 20px rgba(0,0,0,.25);
+
+}
+.btn:hover{
+
+box-shadow:0px 0px 20px rgba(13,110,253,.5);
+
+}
+.rounded-circle:hover{
+
+box-shadow:0px 0px 30px #0d6efd;
+
+}
+body{
+
+background:linear-gradient(-45deg,#667eea,#764ba2,#6dd5fa,#ffffff);
+
+background-size:400% 400%;
+
+animation:bgmove 15s ease infinite;
+
+}
+
+@keyframes bgmove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+h2,h3{
+
+animation:titleFade 1s;
+
+}
+
+@keyframes titleFade{
+
+from{
+
+opacity:0;
+
+transform:translateY(-30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+.card:hover{
+
+box-shadow:0 0 35px rgba(13,110,253,.5);
+
+}
+.watermark{
+
+position:absolute;
+
+top:45%;
+
+left:50%;
+
+transform:translate(-50%,-50%) rotate(-30deg);
+
+font-size:90px;
+
+color:rgba(13,110,253,.08);
+
+font-weight:bold;
+
+pointer-events:none;
+
+}
+background-image:linear-gradient(white,white),
+linear-gradient(45deg,#0d6efd,#6610f2);
+
+background-origin:border-box;
+
+background-clip:padding-box,border-box;
+/* ==========================
+   ADMIN PROFILE
+========================== */
+
+.admin-profile {
+    padding: 15px;
+}
+
+.profile-icon {
+    width: 55px;
+    height: 55px;
+
+    margin: 0 auto 10px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+
+    background: #eef4ff;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.10);
+}
+
+.admin-profile h5 {
+    color: #1f2937;
+}
+
+.admin-profile p {
+    font-size: 13px;
+}

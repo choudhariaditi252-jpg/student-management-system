@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Fee Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        body {
+            background: linear-gradient(135deg, #eef2f7, #dfe9f3);
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .fee-card {
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .fee-title {
+            font-weight: bold;
+            color: #0d6efd;
+        }
+
+        .table {
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background: #212529;
+            color: white;
+            padding: 15px;
+        }
+
+        .table tbody td {
+            padding: 14px;
+        }
+
+        .btn {
+            border-radius: 8px;
+            margin: 2px;
+        }
+
+        .remaining {
+            font-weight: bold;
+        }
+
+        .status-paid {
+            color: green;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            color: red;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container mt-5 mb-5">
+
+
+    <div class="card fee-card bg-white">
+
+
+        <!-- HEADER -->
+
+        <div class="card-body p-4">
+
+
+            <h2 class="text-center fee-title mb-4">
+
+                💰 Fee Management
+
+            </h2>
+
+
+            <!-- TABLE -->
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover text-center">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Student Name</th>
+
+                            <th>Total Fees</th>
+
+                            <th>Paid Fees</th>
+
+                            <th>Remaining</th>
+
+                            <th>Status</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                    {% for student in data %}
+
+
+                        <tr>
+
+
+                            <!-- ID -->
+
+                            <td>
+
+                                {{ student[0] }}
+
+                            </td>
+
+
+                            <!-- NAME -->
+
+                            <td>
+
+                                <strong>
+                                    {{ student[1] }}
+                                </strong>
+
+                            </td>
+
+
+                            <!-- TOTAL FEES -->
+
+                            <td>
+
+                                {% if student[2] is not none %}
+
+                                    ₹ {{ student[2] }}
+
+                                {% else %}
+
+                                    ₹ 0
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- PAID FEES -->
+
+                            <td>
+
+                                {% if student[3] is not none %}
+
+                                    ₹ {{ student[3] }}
+
+                                {% else %}
+
+                                    ₹ 0
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- REMAINING -->
+
+                            <td class="remaining">
+
+                                {% if student[2] is not none and student[3] is not none %}
+
+                                    ₹ {{ student[2] - student[3] }}
+
+                                {% elif student[2] is not none %}
+
+                                    ₹ {{ student[2] }}
+
+                                {% else %}
+
+                                    ₹ 0
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                {% if student[2] is not none and student[3] is not none and student[3] >= student[2] %}
+
+                                    <span class="status-paid">
+
+                                        🟢 Paid
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-pending">
+
+                                        🔴 Pending
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ACTION -->
+
+                            <td>
+
+
+                                <!-- ADD / UPDATE FEES -->
+
+                                <a href="/add_fees/{{ student[0] }}"
+                                   class="btn btn-success btn-sm">
+
+                                    💰 Add Fees
+
+                                </a>
+
+
+                                <!-- DELETE FEES -->
+
+                                {% if student[2] is not none %}
+
+                                <a href="/delete_fees/{{ student[0] }}"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Are you sure you want to delete this fee record?')">
+
+                                    🗑 Delete
+
+                                </a>
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                    {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+            <!-- VIEW REPORT -->
+
+            <div class="text-center mt-3">
+
+                <a href="/view_fees"
+                   class="btn btn-primary">
+
+                    📋 View Fee Report
+
+                </a>
+
+            </div>
+
+
+            <!-- BACK -->
+
+            <div class="text-center mt-3">
+
+                <a href="/"
+                   class="btn btn-secondary">
+
+                    ⬅ Back to Dashboard
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>
